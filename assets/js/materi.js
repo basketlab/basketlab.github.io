@@ -17,11 +17,10 @@
       nomor: "01",
       nama: "Dribbling",
       subjudul: "Menggiring bola di tempat",
-      istilah: "Dribbling artinya memantulkan bola secara terkendali dengan satu tangan.",
-      deskripsi: "Latih kendali jari, tinggi pantulan, dan kebiasaan melihat ke depan.",
-      alat: "1 bola basket & lantai rata (bisa mode pengamatan tanpa bola).",
-      tujuanKode: "T1",
-      target: "Lakukan 5 pantulan berurutan di tempat dengan satu tangan, pandangan ke depan, dan bola tetap terkendali.",
+      istilah: "Memantulkan bola secara terkendali dengan satu tangan.",
+      deskripsi: "Latih kendali jari, tinggi pantulan, dan pandangan ke depan.",
+      alat: "Bola & lantai rata · bisa tanpa alat",
+      target: "Coba 5 pantulan berurutan di tempat dengan pandangan ke depan.",
       fase: [
         {
           nama: "Siap",
@@ -53,11 +52,11 @@
       latihan: {
         amati: "Tanpa bola, amati keempat fase di atas. Sebutkan urutannya dan tunjukkan pada fase mana arah bola berubah dari turun menjadi naik.",
         perlahan: "Mulai dengan satu atau dua pantulan pelan di tempat. Jaga agar telinga dan mata tetap menghadap ke depan. Catat rentetan terpanjangmu (0–5).",
-        target: "Coba lakukan lima pantulan berurutan di tempat dengan satu tangan. Target T1 tercapai bila hitungan mencapai 5 dan ketiga indikator dicentang.",
-        inputLabel: "Rentetan pantulan berurutan terpanjang (0–5)",
-        inputHelp: "Masukkan bilangan bulat dari 0 sampai 5 sesuai percobaan terbaikmu.",
+        target: "Coba lakukan 5 pantulan berurutan di tempat dengan satu tangan.",
+        inputLabel: "Pantulan berurutan terbaikmu (0–5)",
+        inputHelp: "Pilih angka di bawah atau ketik 0 sampai 5.",
         targetMinCount: 5,
-        targetRuleText: "Target T1: 5 pantulan berurutan dan ketiga indikator dicentang.",
+        targetRuleText: "Target tercapai bila 5 pantulan berurutan dan semua tanda cek terpenuhi.",
         cek: [
           "Pandangan ke depan",
           "Jari mengendalikan bola",
@@ -76,11 +75,10 @@
       nomor: "02",
       nama: "Passing",
       subjudul: "Operan dada",
-      istilah: "Chest pass (operan dada) adalah operan lurus dua tangan yang dimulai dari depan dada.",
-      deskripsi: "Arahkan operan dengan langkah seimbang, dorongan lurus, dan arah ibu jari ke bawah.",
-      alat: "1 bola basket & dinding/pasangan (bisa ikuti urutan gerak tanpa melepaskan bola).",
-      tujuanKode: "T2",
-      target: "Arahkan sedikitnya 3 dari 5 operan dada ke sasaran yang disepakati.",
+      istilah: "Operan lurus dua tangan (chest pass) dari depan dada.",
+      deskripsi: "Arahkan operan dengan langkah mantap dan ibu jari ke bawah.",
+      alat: "Bola & dinding/pasangan · bisa tanpa alat",
+      target: "Arahkan minimal 3 dari 5 operan dada tepat ke sasaran.",
       fase: [
         {
           nama: "Siap",
@@ -112,11 +110,11 @@
       latihan: {
         amati: "Tanpa area lempar atau pasangan, amati keempat fase dan tirukan urutan gerak dari dada hingga lengan lurus tanpa melepaskan bola.",
         perlahan: "Sepakati sasaran dengan pasangan yang siap, atau gunakan tanda pada dinding yang diizinkan jauh dari kaca dan orang lain. Latih perlahan dan catat jumlah yang tepat sasaran (0–5).",
-        target: "Lakukan lima operan dada ke sasaran yang disepakati. Target T2 tercapai bila sedikitnya 3 dari 5 tepat sasaran dan ketiga indikator dicentang.",
-        inputLabel: "Jumlah operan tepat sasaran (0–5)",
-        inputHelp: "Masukkan bilangan bulat dari 0 sampai 5 dari percobaanmu.",
+        target: "Lakukan 5 operan dada ke sasaran yang disepakati.",
+        inputLabel: "Operan tepat sasaran (0–5)",
+        inputHelp: "Pilih angka di bawah atau ketik 0 sampai 5.",
         targetMinCount: 3,
-        targetRuleText: "Target T2: minimal 3 dari 5 operan tepat sasaran dan ketiga indikator dicentang.",
+        targetRuleText: "Target tercapai bila minimal 3 dari 5 operan tepat sasaran dan semua tanda cek terpenuhi.",
         cek: [
           "Posisi awal di depan dada",
           "Langkah menuju sasaran",
@@ -135,11 +133,10 @@
       nomor: "03",
       nama: "Shooting",
       subjudul: "Tembakan jarak dekat",
-      istilah: "Set shot (tembakan berdiri) adalah tembakan tanpa melompat, dengan follow-through (gerak lanjutan) di akhir.",
-      deskripsi: "Bangun posisi kaki seimbang, peran tangan pendamping, dan gerak lanjutan pergelangan.",
-      alat: "1 bola basket & ring/sasaran (bisa tirukan gerakan tanpa bola).",
-      tujuanKode: "T3",
-      target: "Tunjukkan posisi seimbang, arah pandangan, dan gerak lanjutan tangan pada sedikitnya 3 dari 5 percobaan.",
+      istilah: "Tembakan berdiri (set shot) tanpa melompat, diakhiri gerak lanjutan (follow-through).",
+      deskripsi: "Latih posisi kaki seimbang, tangan pendamping, dan gerak lanjutan.",
+      alat: "Bola & ring · bisa tanpa alat",
+      target: "Tunjukkan posisi seimbang, pandangan, dan gerak lanjutan pada minimal 3 dari 5 percobaan.",
       fase: [
         {
           nama: "Seimbang",
@@ -171,11 +168,11 @@
       latihan: {
         amati: "Tanpa ring atau ruang memadai, amati posisi kedua tangan pada tiap fase lalu tirukan gerakan lengan dan pergelangan tanpa melempar bola.",
         perlahan: "Berdiri pada jarak nyaman dekat ring tanpa melompat. Fokus pada keseimbangan, pandangan, dan gerak lanjutan — terlepas dari bola masuk atau meleset.",
-        target: "Lakukan lima percobaan tembakan jarak dekat. Hitung hanya percobaan yang memenuhi ketiga indikator. Target T3 tercapai jika minimal 3 dari 5 terpenuhi.",
-        inputLabel: "Percobaan memenuhi ketiga indikator (0–5)",
-        inputHelp: "Masukkan bilangan bulat 0–5 (terlepas dari bola masuk atau meleset).",
+        target: "Lakukan 5 percobaan tembakan jarak dekat. Hitung yang memenuhi ketiga tanda cek (masuk atau meleset tidak masalah).",
+        inputLabel: "Percobaan yang sesuai tanda cek (0–5)",
+        inputHelp: "Pilih angka di bawah atau ketik 0 sampai 5.",
         targetMinCount: 3,
-        targetRuleText: "Target T3: minimal 3 dari 5 percobaan memenuhi indikator dan ketiga indikator dicentang.",
+        targetRuleText: "Target tercapai bila minimal 3 dari 5 percobaan memenuhi semua tanda cek.",
         cek: [
           "Posisi seimbang",
           "Mata tertuju pada sasaran",
@@ -194,26 +191,28 @@
 
   var TUJUAN_BELAJAR = [
     {
-      kode: "T1",
+      label: "Dribbling",
       judul: "5 pantulan berurutan di tempat",
-      detail: "Menggunakan satu tangan, pandangan ke depan, dan bola tetap terkendali. Periksa melalui hitungan dan 3 indikator menggiring."
+      detail: "Satu tangan, pandangan ke depan, dan bola tetap terkendali."
     },
     {
-      kode: "T2",
+      label: "Passing",
       judul: "3 dari 5 operan dada tepat sasaran",
-      detail: "Arahkan operan ke sasaran yang disepakati dengan langkah dan dorongan yang tepat."
+      detail: "Gunakan langkah kaki menuju sasaran dan dorongan lurus dua tangan."
     },
     {
-      kode: "T3",
-      judul: "3 dari 5 percobaan tembakan memenuhi indikator",
-      detail: "Menunjukkan posisi seimbang, arah pandangan, dan gerak lanjutan tangan, terlepas dari bola masuk atau meleset."
+      label: "Shooting",
+      judul: "3 dari 5 percobaan memenuhi gerak dasar",
+      detail: "Posisi seimbang, mata ke ring, dan gerak lanjutan tangan (masuk atau meleset tidak masalah)."
     },
     {
-      kode: "T4",
-      judul: "Skor kuis minimal 8 dari 10 (80)",
-      detail: "Mengenali teknik, kesalahan umum, dan persiapan latihan aman. Nilai kuis mengukur pengetahuan, bukan penguasaan fisik."
+      label: "Kuis",
+      judul: "Minimal 8 dari 10 jawaban benar",
+      detail: "Menguji pemahaman teknik dan keselamatan, terpisah dari latihan fisik."
     }
   ];
+
+  var KESELAMATAN_RINGKAS = "Lakukan pemanasan ringan, pastikan lantai rata dan kering, jauhkan ponsel dari jalur bola, dan berhenti bila terasa sakit atau lelah.";
 
   var KESELAMATAN_UMUM = [
     "Periksa permukaan yang rata dan kering serta ruang bebas hambatan.",
@@ -261,6 +260,7 @@
   root.BasketLab = root.BasketLab || {};
   root.BasketLab.MATERI = MATERI;
   root.BasketLab.TUJUAN_BELAJAR = TUJUAN_BELAJAR;
+  root.BasketLab.KESELAMATAN_RINGKAS = KESELAMATAN_RINGKAS;
   root.BasketLab.KESELAMATAN_UMUM = KESELAMATAN_UMUM;
   root.BasketLab.RUJUKAN_UTAMA = RUJUKAN_UTAMA;
   root.BasketLab.getMateri = getMateri;

@@ -67,7 +67,7 @@
       "<h1>Uji pemahaman</h1>" +
       '<div class="quiz-meta">' +
       '<div class="quiz-track" aria-hidden="true"><span style="width:' + pct + '%"></span></div>' +
-      '<span style="font-size:14px;color:var(--muted)">Target mandiri: <strong>80/100</strong></span>' +
+      '<span style="font-size:14px;color:var(--muted)">Target: <strong>8 dari 10 benar</strong></span>' +
       "</div>" +
       '<section class="block panel" aria-label="Pertanyaan kuis">' +
       '<span class="pill" style="margin-bottom:12px">' + UI.escapeHtml(q.labelTopik) + "</span>" +
@@ -176,8 +176,8 @@
     UI.renderStorageNotice();
 
     var statusPill = score >= 80
-      ? '<span class="pill pill--ok">' + UI.icon("check") + "Target pengetahuan tercapai (≥ 80)</span>"
-      : '<span class="pill pill--warn">' + UI.icon("alert") + "Belum mencapai target 80</span>";
+      ? '<span class="pill pill--ok">' + UI.icon("check") + "Pemahaman sudah baik</span>"
+      : '<span class="pill pill--warn">' + UI.icon("alert") + "Perlu sedikit diulang</span>";
 
     var summaryText;
     if (correct === total) {

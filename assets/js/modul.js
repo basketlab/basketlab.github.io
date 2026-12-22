@@ -5,6 +5,7 @@
   var UI = root.BasketLab.UI;
   var Progress = root.BasketLab.Progress;
   var MATERI = root.BasketLab.MATERI;
+  var KESELAMATAN_RINGKAS = root.BasketLab.KESELAMATAN_RINGKAS;
   var KESELAMATAN_UMUM = root.BasketLab.KESELAMATAN_UMUM;
   var getMateri = root.BasketLab.getMateri;
   var Player = root.BasketLab.Player;
@@ -64,12 +65,9 @@
     var out = [];
     if (st.completed) {
       out.push('<span class="pill pill--ok">' + UI.icon("check") + "Materi dipelajari</span>");
-    } else {
-      out.push('<span class="pill">Materi belum ditandai dipelajari</span>');
     }
-
     if (st.practiceStatus === "tercapai") {
-      out.push('<span class="pill pill--ok">' + UI.icon("goal") + "Target latihan tercapai</span>");
+      out.push('<span class="pill pill--ok">' + UI.icon("goal") + "Target tercapai</span>");
     } else if (st.practiceStatus === "mencoba") {
       out.push('<span class="pill pill--accent">' + UI.icon("ball") + "Sudah mencoba</span>");
     } else if (st.practiceStatus === "pengamatan") {
@@ -113,7 +111,7 @@
   main.innerHTML =
     '<a class="back" href="./index.html#belajar">' + UI.icon("left") + " Semua teknik</a>" +
     '<div class="mod-head">' +
-    '<div class="kicker">Teknik ' + UI.escapeHtml(mod.nomor) + " / 03 · Target " + UI.escapeHtml(mod.tujuanKode) + "</div>" +
+    '<div class="kicker">Teknik ' + UI.escapeHtml(mod.nomor) + " / 03</div>" +
     "<h1>" + UI.escapeHtml(mod.nama) + "</h1>" +
     '<p class="mod-term">' + UI.escapeHtml(mod.istilah) + "</p>" +
     '<p class="mod-goal">' + UI.escapeHtml(mod.target) + "</p>" +
@@ -169,10 +167,13 @@
     '<span class="pill">Alat: ' + UI.escapeHtml(mod.alat) + "</span>" +
     "</div>" +
     '<div class="safety-box">' +
-    "<h3>Persiapan keselamatan &amp; pemanasan</h3>" +
+    '<p class="safety-summary"><strong>Sebelum mulai:</strong> ' + UI.escapeHtml(KESELAMATAN_RINGKAS) + "</p>" +
+    '<details class="safety-details">' +
+    "<summary>Cek keselamatan lengkap</summary>" +
     "<ul>" + safetyListHtml + "</ul>" +
+    "</details>" +
     "</div>" +
-    "<p>Pilih situasi latihan yang paling sesuai dengan kondisimu saat ini. Kamu boleh berhenti kapan saja dan tetap bisa membuka kuis tanpa harus latihan fisik.</p>" +
+    "<p>Pilih cara belajar yang sesuai kondisimu sekarang. Kamu bisa langsung ke kuis tanpa harus praktik.</p>" +
     '<div class="mode-tabs" role="group" aria-label="Pilih mode latihan">' +
     '<button type="button" class="btn-secondary" data-mode="amati" aria-pressed="' + String(activeMode === "amati") + '">Amati saja</button>' +
     '<button type="button" class="btn-secondary" data-mode="perlahan" aria-pressed="' + String(activeMode === "perlahan") + '">Coba perlahan</button>' +
@@ -183,7 +184,7 @@
     "</section>" +
     '<section class="block panel" aria-labelledby="judul-refleksi">' +
     '<h2 id="judul-refleksi">Refleksi singkat</h2>' +
-    "<p>Bagian mana yang ingin kamu ulangi? Pilih satu fase di bawah untuk langsung melihat gerakannya kembali.</p>" +
+    "<p>Bagian mana yang ingin kamu ulangi? Pilih fase untuk langsung memutar ulang posisinya.</p>" +
     '<div class="reflect-grid" id="reflect-grid">' + reflectBtnsHtml + "</div>" +
     '<div id="reflect-status" class="sr-only" aria-live="polite"></div>' +
     "</section>" +
@@ -307,6 +308,14 @@
       );
     }).join("");
 
+    var quickNumsHtml = [0, 1, 2, 3, 4, 5].map(function (n) {
+      return (
+        '<button type="button" class="quick-num" data-num="' + n + '" aria-pressed="' + String(prefillCount === String(n)) + '">' +
+        n +
+        "</button>"
+      );
+    }).join("");
+
     host.innerHTML =
       '<div class="practice-panel">' +
       "<h3>Mode: " + (isTarget ? "Coba target" : "Coba perlahan") + "</h3>" +
@@ -315,12 +324,15 @@
       "<div>" +
       '<label class="field-label" for="practice-count">' + UI.escapeHtml(mod.latihan.inputLabel) + "</label>" +
       '<span class="field-help">' + UI.escapeHtml(mod.latihan.inputHelp) + " " +
-      (isTarget ? UI.escapeHtml(mod.latihan.targetRuleText) : "Catatan dari latihan singkat tidak dihitung sebagai target 5 percobaan penuh.") +
+      (isTarget ? UI.escapeHtml(mod.latihan.targetRuleText) : "Latihan santai ini tidak dihitung sebagai target 5 percobaan penuh.") +
       "</span>" +
+      '<div class="count-row">' +
       '<input class="num-input" id="practice-count" name="count" type="text" inputmode="numeric" autocomplete="off" value="' + UI.escapeHtml(prefillCount) + '" placeholder="0–5">' +
+      '<div class="quick-nums" role="group" aria-label="Pilih angka cepat">' + quickNumsHtml + "</div>" +
+      "</div>" +
       "</div>" +
       '<fieldset class="check-list">' +
-      "<legend>Daftar cek mandiri</legend>" +
+      "<legend>Tanda cek mandiri</legend>" +
       checksHtml +
       "</fieldset>" +
       '<div class="row">' +
@@ -331,6 +343,26 @@
 
     var form = document.getElementById("practice-form");
     var input = document.getElementById("practice-count");
+    var quickBtns = Array.prototype.slice.call(form.querySelectorAll(".quick-num"));
+
+    function syncQuickBtns(val) {
+      quickBtns.forEach(function (btn) {
+        btn.setAttribute("aria-pressed", String(btn.getAttribute("data-num") === val));
+      });
+    }
+
+    quickBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var val = btn.getAttribute("data-num");
+        input.value = val;
+        input.setAttribute("aria-invalid", "false");
+        syncQuickBtns(val);
+      });
+    });
+
+    input.addEventListener("input", function () {
+      syncQuickBtns(input.value.trim());
+    });
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();

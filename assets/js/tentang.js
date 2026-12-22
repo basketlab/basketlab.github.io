@@ -28,7 +28,7 @@
   main.innerHTML =
     '<div class="kicker">Tentang BasketLab</div>' +
     "<h1>Belajar sesuai ritmemu.</h1>" +
-    "<p style=\"margin-top:8px\">BasketLab adalah media belajar bola basket dasar untuk pemula dari masyarakat umum. Pilih satu teknik, amati gerakannya selangkah demi selangkah, lalu coba dan periksa sendiri tanpa harus memiliki pelatih atau lapangan.</p>" +
+    "<p style=\"margin-top:8px\">BasketLab membantu pemula mempelajari bola basket dasar langkah demi langkah. Pilih teknik, amati gerakannya, lalu coba sesuai fasilitas yang ada.</p>" +
     '<section class="block panel">' +
     "<h2>Cara menggunakan &amp; keterbatasan</h2>" +
     "<ul>" +

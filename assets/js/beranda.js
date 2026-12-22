@@ -23,16 +23,16 @@
       pills.push('<span class="pill pill--ok">' + UI.icon("check") + "Materi dipelajari</span>");
     }
     if (st.practiceStatus === "tercapai") {
-      pills.push('<span class="pill pill--ok">' + UI.icon("goal") + "Target latihan tercapai</span>");
+      pills.push('<span class="pill pill--ok">' + UI.icon("goal") + "Target tercapai</span>");
     } else if (st.practiceStatus === "mencoba") {
       pills.push('<span class="pill pill--accent">' + UI.icon("ball") + "Sudah mencoba</span>");
     } else if (st.practiceStatus === "pengamatan") {
       pills.push('<span class="pill pill--info">' + UI.icon("eye") + "Latihan pengamatan</span>");
     }
     if (pills.length === 0) {
-      pills.push('<span class="pill">Belum dipelajari</span>');
+      return "";
     }
-    return pills.join("");
+    return '<div class="status-row">' + pills.join("") + "</div>";
   }
 
   var resumeHtml = "";
@@ -55,6 +55,7 @@
   var cardsHtml = MATERI.map(function (m) {
     var st = Progress.getModuleStatuses(m.id);
     var goLabel = st.completed ? "Pelajari lagi" : "Buka materi";
+    var statusHtml = renderStatusPills(m.id);
     return (
       '<a class="card" href="./modul.html?teknik=' + encodeURIComponent(m.id) + '">' +
       '<span class="num">' + UI.escapeHtml(m.nomor) + "</span>" +
@@ -64,7 +65,7 @@
       '<p class="card-desc">' + UI.escapeHtml(m.deskripsi) + "</p>" +
       '<div class="card-meta">' +
       '<div class="equip-line">' + UI.icon("info") + "<span>" + UI.escapeHtml(m.alat) + "</span></div>" +
-      '<div class="status-row">' + renderStatusPills(m.id) + "</div>" +
+      statusHtml +
       "</div>" +
       '<div class="card-go-wrap">' +
       '<div class="card-go"><span>' + goLabel + "</span>" + UI.icon("up") + "</div>" +
@@ -76,7 +77,7 @@
   var goalsHtml = TUJUAN_BELAJAR.map(function (g) {
     return (
       "<li>" +
-      '<span class="goal-code">' + UI.escapeHtml(g.kode) + "</span>" +
+      '<span class="goal-label">' + UI.escapeHtml(g.label) + "</span>" +
       "<div><strong>" + UI.escapeHtml(g.judul) + "</strong>" +
       "<span>" + UI.escapeHtml(g.detail) + "</span></div>" +
       "</li>"
@@ -115,9 +116,9 @@
     '<a href="./kuis.html" class="link">Coba kuis ' + UI.icon("right") + "</a>" +
     "</div>" +
     '<div class="card-grid">' + cardsHtml + "</div>" +
-    '<details class="panel goals-panel" id="tujuan" open>' +
-    "<summary>Tujuan belajar (T1–T4)</summary>" +
-    '<p class="sec-sub">Target latihan BasketLab ini bisa disesuaikan dengan kemampuan dan fasilitasmu.</p>' +
+    '<details class="panel goals-panel" id="tujuan">' +
+    "<summary>Target belajar</summary>" +
+    '<p class="sec-sub">Patokan sederhana yang bisa kamu sesuaikan dengan kemampuan dan fasilitasmu.</p>' +
     '<ul class="goals-list">' + goalsHtml + "</ul>" +
     "</details>" +
     "</section>";

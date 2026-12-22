@@ -731,7 +731,7 @@ p {
 }
 .goals-list li {
   display: grid;
-  grid-template-columns: 44px 1fr;
+  grid-template-columns: 88px 1fr;
   gap: 12px;
   align-items: start;
   padding: 12px 14px;
@@ -739,16 +739,18 @@ p {
   background: #14171c;
   border: 1px solid #282c35;
 }
-.goal-code {
+.goal-label {
   display: inline-grid;
   place-items: center;
   min-height: 30px;
-  border-radius: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
   background: var(--accent-soft);
   border: 1px solid var(--accent-line);
   color: #ffc596;
   font-weight: 700;
   font-size: 13px;
+  white-space: nowrap;
 }
 .goals-list strong {
   color: var(--fg);
@@ -786,6 +788,9 @@ p {
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
+}
+.mod-statuses:empty {
+  display: none;
 }
 
 .lesson {
@@ -1086,16 +1091,73 @@ p {
 
 /* Practice Mode Switcher & Form */
 .safety-box {
-  padding: 16px 18px;
+  padding: 14px 18px;
   border-radius: var(--radius-md);
   background: #14171c;
   border: 1px solid #2c313b;
-  margin: 14px 0 18px;
+  margin: 12px 0 16px;
 }
-.safety-box h3 {
-  font-size: 20px;
+.safety-summary {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 100%;
+}
+.safety-summary strong {
   color: var(--fg);
-  margin-bottom: 6px;
+}
+.safety-details {
+  margin-top: 4px;
+}
+.safety-details summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffa563;
+}
+.safety-details ul {
+  margin: 4px 0 6px;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.count-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.quick-nums {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.quick-num {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #3c424e;
+  background: var(--panel);
+  color: var(--fg);
+  font-weight: 700;
+  font-size: 15px;
+  display: inline-grid;
+  place-items: center;
+}
+.quick-num:hover {
+  border-color: var(--accent);
+}
+.quick-num[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--ink-dark);
+  border-color: transparent;
 }
 
 .mode-tabs {
@@ -1599,8 +1661,22 @@ p {
   .sec-head h2 {
     font-size: 30px;
   }
+  .quick-nums {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .quick-num {
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+  }
   .block {
-    padding: 18px;
+    padding: 16px;
+  }
+  .practice-panel {
+    padding: 14px;
   }
   .phases {
     padding: 18px;
