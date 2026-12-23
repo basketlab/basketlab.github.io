@@ -127,7 +127,7 @@
     host.className = "site-footer";
     host.innerHTML =
       '<div class="wrap footer-bar">' +
-      "<span>BasketLab &nbsp; / &nbsp; Media belajar bola basket dasar</span>" +
+      "<span>BasketLab &nbsp; / &nbsp; Oleh Firman Rizki Hidayattuloh — STKIP Pasundan Cimahi</span>" +
       '<a href="./tentang.html">Tentang, sumber &amp; hapus progres</a>' +
       "</div>";
   }

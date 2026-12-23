@@ -1457,6 +1457,48 @@ p {
 }
 
 /* About Page */
+.author-card {
+  border-color: #3a3f4a;
+}
+.author-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 0;
+}
+.author-item {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: #14171c;
+  border: 1px solid #292d36;
+}
+.author-item--wide {
+  grid-column: 1 / -1;
+}
+.author-meta dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 4px;
+}
+.author-meta dd {
+  margin: 0;
+  color: var(--fg);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.author-meta .author-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+.author-meta .author-nim {
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 .about-list {
   list-style: none;
   padding: 0;
@@ -1674,6 +1716,9 @@ p {
   }
   .block {
     padding: 16px;
+  }
+  .author-meta {
+    grid-template-columns: 1fr;
   }
   .practice-panel {
     padding: 14px;

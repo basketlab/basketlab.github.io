@@ -29,6 +29,23 @@
     '<div class="kicker">Tentang BasketLab</div>' +
     "<h1>Belajar sesuai ritmemu.</h1>" +
     "<p style=\"margin-top:8px\">BasketLab membantu pemula mempelajari bola basket dasar langkah demi langkah. Pilih teknik, amati gerakannya, lalu coba sesuai fasilitas yang ada.</p>" +
+    '<section class="block panel author-card" aria-labelledby="judul-penyusun">' +
+    '<h2 id="judul-penyusun">Penyusun</h2>' +
+    '<dl class="author-meta">' +
+    '<div class="author-item">' +
+    "<dt>Nama</dt>" +
+    '<dd class="author-name">Firman Rizki Hidayattuloh</dd>' +
+    "</div>" +
+    '<div class="author-item">' +
+    "<dt>NIM</dt>" +
+    '<dd class="author-nim">24521317</dd>' +
+    "</div>" +
+    '<div class="author-item author-item--wide">' +
+    "<dt>Institusi</dt>" +
+    "<dd>Sekolah Tinggi Keguruan dan Ilmu Pendidikan (STKIP) Pasundan Cimahi</dd>" +
+    "</div>" +
+    "</dl>" +
+    "</section>" +
     '<section class="block panel">' +
     "<h2>Cara menggunakan &amp; keterbatasan</h2>" +
     "<ul>" +
@@ -54,7 +71,7 @@
     "<li><strong>Huruf lokal:</strong> Barlow Condensed (Bold &amp; Bold Italic) dan DM Sans (Regular &amp; Bold) di bawah <em>SIL Open Font License 1.1</em>. Berkas lisensi disertakan secara lokal: " +
     '<a class="inline-link" href="./assets/fonts/barlow-condensed-OFL.txt">barlow-condensed-OFL.txt</a> dan ' +
     '<a class="inline-link" href="./assets/fonts/dm-sans-OFL.txt">dm-sans-OFL.txt</a>.</li>' +
-    "<li><strong>Privasi:</strong> Situs ini tidak meminta akun, tidak mengirim data ke server, dan tidak menyimpan nama atau data pribadi peserta.</li>" +
+    "<li><strong>Privasi:</strong> Situs ini tidak meminta akun, tidak mengirim data ke server, dan tidak menyimpan nama atau data pribadi pengunjung.</li>" +
     "</ul>" +
     "</section>" +
     '<section class="block panel" aria-labelledby="judul-data">' +
